@@ -11,27 +11,26 @@ Una volta abilitata, usando FTP sarai in grado di modificare la password di root
 
 Per farla semplice:<br>
 Se ad esempio l’hash della password di root è XXXXXXXXXXX e quello della password di webby è YYYYYYYYYYY e tu, inoltre,<br>
+<br>
+1) Conosci la password di webby.<br>
+2) Hai i privilegi di scrittura del file shadow.<br>
+<br>
+Allora ti basterà copiare l’hash della password che conosci in quella dell’utente di cui non conosci la password per fare login con il suo utente.<br>
+<br>
+Esempio:<br>
+<br>
+File /root/etc/shadow originale:<br>
+`root:XXXXXXXXXXX:14582:0:99999:7:::`
+`webby:YYYYYYYYYYY:14582:0:99999:7:::`
 
-1) Conosci la password di webby.
-2) Hai i privilegi di scrittura del file shadow.
-
-Allora ti basterà copiare l’hash della password che conosci in quella dell’utente di cui non conosci la password per fare login con il suo utente.
-
-Esempio:
-
-File /root/etc/shadow originale:
-root:XXXXXXXXXXX:14582:0:99999:7:::
-webby:YYYYYYYYYYY:14582:0:99999:7:::
-
-File /root/etc/shadow modificato:
-root:YYYYYYYYYYY:14582:0:99999:7:::
-webby:YYYYYYYYYYY:14582:0:99999:7:::
-
-Questo exploit, tipicamente, viene usato per resettare la password amministrativa di un sistema linux di cui hai perduto la password, usando un sistema di boot alternativo (maintenance boot).
-
-**IMPORTANTE**:
+File /root/etc/shadow modificato:<br>
+`root:YYYYYYYYYYY:14582:0:99999:7:::`
+`webby:YYYYYYYYYYY:14582:0:99999:7:::`
+<br>
+Questo exploit, tipicamente, viene usato per resettare la password amministrativa di un sistema linux di cui hai perduto la password, usando un sistema di boot alternativo (maintenance boot).<br>
+<br>
+_**IMPORTANTE**_:
 Il file shadow è terminato con fine riga = LF
 Controlla che l’editor utilizzato non modifichi la terminazione con CR+LF
 Altrimenti nessuno potrà più usare telnet!
-
 
