@@ -1,0 +1,37 @@
+
+### Patch per reboot.py
+
+Per intenderci, è il comandi che viene avviato dall’ultima icona in basso a destra del desktop di Uebbi
+Consente di attivare le seguenti opzioni, molto utili per gli sviluppatori:
+– Telnet su porta 23 (quella standard)
+– FTP r/w su / (root)
+Naturalmente è da usare con criterio, ma permette agli sviluppatori di effettuare modifiche senza dover impazzire per rimuovere i blocchi che ne blindano le configurazioni.
+
+Una volta abilitata, usando FTP sarai in grado di modificare la password di root o quella di webby, semplicemente modificando le informazioni presenti in /root/etc/shadow
+
+Per farla semplice:
+Se ad esempio l’hash della password di root è XXXXXXXXXXX e quello della password di webby è YYYYYYYYYYY e tu, inoltre,
+
+1) Conosci la password di webby.
+2) Hai i privilegi di scrittura del file shadow.
+
+Allora ti basterà copiare l’hash della password che conosci in quella dell’utente di cui non conosci la password per fare login con il suo utente.
+
+Esempio:
+
+File /root/etc/shadow originale:
+root:XXXXXXXXXXX:14582:0:99999:7:::
+webby:YYYYYYYYYYY:14582:0:99999:7:::
+
+File /root/etc/shadow modificato:
+root:YYYYYYYYYYY:14582:0:99999:7:::
+webby:YYYYYYYYYYY:14582:0:99999:7:::
+
+Questo exploit, tipicamente, viene usato per resettare la password amministrativa di un sistema linux di cui hai perduto la password, usando un sistema di boot alternativo (maintenance boot).
+
+**IMPORTANTE**:
+Il file shadow è terminato con fine riga = LF
+Controlla che l’editor utilizzato non modifichi la terminazione con CR+LF
+Altrimenti nessuno potrà più usare telnet!
+
+
