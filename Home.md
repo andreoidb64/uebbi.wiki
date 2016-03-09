@@ -1,16 +1,16 @@
 
 ### Patch per reboot.py
 
-Per intenderci, è il comandi che viene avviato dall’ultima icona in basso a destra del desktop di Uebbi
-Consente di attivare le seguenti opzioni, molto utili per gli sviluppatori:
-– Telnet su porta 23 (quella standard)
-– FTP r/w su / (root)
-Naturalmente è da usare con criterio, ma permette agli sviluppatori di effettuare modifiche senza dover impazzire per rimuovere i blocchi che ne blindano le configurazioni.
+Per intenderci, è il comandi che viene avviato dall’ultima icona in basso a destra del desktop di Uebbi<br>
+Consente di attivare le seguenti opzioni, molto utili per gli sviluppatori:<br>
+– Telnet su porta 23 (quella standard)<br>
+– FTP r/w su / (root)<br>
+Naturalmente è da usare con criterio, ma permette agli sviluppatori di effettuare modifiche senza dover impazzire per rimuovere i blocchi che ne blindano le configurazioni.<br>
+<br>
+Una volta abilitata, usando FTP sarai in grado di modificare la password di root o quella di webby, semplicemente modificando le informazioni presenti in /root/etc/shadow<br>
 
-Una volta abilitata, usando FTP sarai in grado di modificare la password di root o quella di webby, semplicemente modificando le informazioni presenti in /root/etc/shadow
-
-Per farla semplice:
-Se ad esempio l’hash della password di root è XXXXXXXXXXX e quello della password di webby è YYYYYYYYYYY e tu, inoltre,
+Per farla semplice:<br>
+Se ad esempio l’hash della password di root è XXXXXXXXXXX e quello della password di webby è YYYYYYYYYYY e tu, inoltre,<br>
 
 1) Conosci la password di webby.
 2) Hai i privilegi di scrittura del file shadow.
