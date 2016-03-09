@@ -29,8 +29,8 @@ File /root/etc/shadow modificato:<br>
 <br>
 Questo exploit, tipicamente, viene usato per resettare la password amministrativa di un sistema linux di cui hai perduto la password, usando un sistema di boot alternativo (maintenance boot).<br>
 <br>
-_**IMPORTANTE**_:
-Il file shadow è terminato con fine riga = LF
-Controlla che l’editor utilizzato non modifichi la terminazione con CR+LF
+_**IMPORTANTE**_:<br>
+Il file shadow è terminato con fine riga = LF<br>
+Controlla che l’editor utilizzato non modifichi la terminazione con CR+LF<br>
 Altrimenti nessuno potrà più usare telnet!
 
