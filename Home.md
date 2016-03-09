@@ -20,12 +20,12 @@ Allora ti basterà copiare l’hash della password che conosci in quella dell’
 Esempio:<br>
 <br>
 File /root/etc/shadow originale:<br>
-`root:XXXXXXXXXXX:14582:0:99999:7:::
+`root:XXXXXXXXXXX:14582:0:99999:7:::<br>
 webby:YYYYYYYYYYY:14582:0:99999:7:::`<br>
 <br>
 File /root/etc/shadow modificato:<br>
-`root:YYYYYYYYYYY:14582:0:99999:7:::`<br>
-`webby:YYYYYYYYYYY:14582:0:99999:7:::`<br>
+`root:YYYYYYYYYYY:14582:0:99999:7:::<br>
+webby:YYYYYYYYYYY:14582:0:99999:7:::`<br>
 <br>
 Questo exploit, tipicamente, viene usato per resettare la password amministrativa di un sistema linux di cui hai perduto la password, usando un sistema di boot alternativo (maintenance boot).<br>
 <br>
