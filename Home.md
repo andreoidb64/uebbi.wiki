@@ -81,7 +81,6 @@ Dove "/ZZZZ/YYYYreboot.py" è il percorso in cui avete scaricato il file della p
 Ora non resta che ricreare l'archivio del file "app.cramfs-milano" nel formato originale. Per farlo si usa il comando "mkfs.cramfs". Dovete ritornare alla radice del vostro progetto e dare i comandi:
 
 <br>`root@tnas:/tmp/uebbi/myproject/milano/app/reboot#` **cd /tmp/uebbi**
-<br>`root@tnas:/tmp/uebbi#` **cd /tmp/uebbi**
 <br>`root@tnas:/tmp/uebbi#` **umount /tmp/uebbi/app.cramfs-milano**
 <br>`root@tnas:/tmp/uebbi#` **rm app.cramfs-milano**
 <br>`root@tnas:/tmp/uebbi#` **mkfs.cramfs mountpoint/ app.cramfs-milano**
