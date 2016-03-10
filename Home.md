@@ -62,23 +62,28 @@ Create una nuova directory "myproject", spostatevi al suo interno e decomprimete
 <br>`root@tnas:/tmp/uebbi#` **mkdir myproject**
 <br>`root@tnas:/tmp/uebbi#` **cd myproject**
 <br>`root@tnas:/tmp/uebbi/myproject/#` **tar -xzf ../app.cramfs-milano.tgz ./**
-<br>
 
 Ora la directory "myproject" contiene una <u>copia scrivibile</u> del filesystem originale che potrete modificare a vostro piacimento :+1: <br>
 Spostatevi nella directory "milano/app/reboot/" dove troverete il file "reboot.pyc" che è da sostituire con il file "reboot.py" presente in questo sito (https://github.com/andreoidb64/uebbi/archive/master.zip)<br>
-NOTA: L'estensione del file nuovo è ".py" anzichè ".pyc" in quanto il file non è compilato, cosa che richiederebbe la stessa versione di Python 2.5.1 installata a bordo di uebbi e praticamente introvabile. 
-
+NOTA: L'estensione del file nuovo è ".py" anzichè ".pyc" in quanto il file non è compilato, cosa che richiederebbe la stessa versione di Python 2.5.1 installata a bordo di uebbi e praticamente introvabile.<br> 
 <br>`root@tnas:/tmp/uebbi/myproject#` **cd ./milano/app/reboot/**
 <br>`root@tnas:/tmp/uebbi/myproject/milano/app/reboot#` **ls -l**
 <br>`total 12`
 <br>`-rw-r--r--    1 tnas     100            152 Jan  1  1970 __init__.pyc`
 <br>`-rw-r--r--    1 tnas     100           5122 Jan  1  1970 reboot.pyc`
-<br>
+<br>`root@tnas:/tmp/uebbi/myproject/milano/app/reboot#` **rm reboot.pyc**
+<br>`root@tnas:/tmp/uebbi/myproject/milano/app/reboot#` **cp /ZZZZ/YYYYreboot.py reboot.py**
+<br>`root@tnas:/tmp/uebbi/myproject/milano/app/reboot#` **ls -l**
+<br>`-rw-r--r--    1 tnas     100            152 Jan  1  1970 __init__.pyc`
+<br>`-rwxr-xr-x    1 tnas     100           3709 Mar  9 01:32 reboot.py`
 
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
+Dove "/ZZZZ/YYYYreboot.py" è il percorso in cui avete scaricato il file della patch.<br>
+Ora non resta che ricreare l'archivio del file "app.cramfs-milano" nel formato originale. Per farlo si usa il comando "mkfs.cramfs". Dovete ritornare alla radice del vostro progetto e dare i comandi:
+
+<br>`root@tnas:/tmp/uebbi/myproject/milano/app/reboot#` **cd /tmp/uebbi**
+<br>`root@tnas:/tmp/uebbi#` **cd /tmp/uebbi**
+<br>`root@tnas:/tmp/uebbi#` **rm app.cramfs-milano**
+<br>`root@tnas:/tmp/uebbi#` **mkfs.cramfs mountpoint/ app.cramfs-milano**
+
+Ora non vi resta che sostituire il file "app.cramfs-milano" della scheda SD che usate per l'aggiornamento del firmware con il file che avete preparato ed rifare l'aggiornamento del firmare nel solito modo.<br>
+<br> The End
