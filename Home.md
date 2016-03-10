@@ -45,10 +45,8 @@ Le successive operazioni sono da eseguire su un **sistema Linux** con account ro
 Copiate il file nella vostra directory, ad esempio /root/uebbi e create una sottodirectory per il mount di "app.cramfs-milano".<br>
 
 <br>`root@tnas:/tmp/uebbi#` **mkdir mountpoint**
-<br>`root@tnas:/tmp/uebbi#` **ls -al**
+<br>`root@tnas:/tmp/uebbi#` **ls -l**
 <br>`total 19924`
-<br>`drwxrwxrwx    3 root     root            80 Mar 10 00:20 .`
-<br>`drwxrwxrwt    5 root     staff          160 Mar 10 00:16 ..`
 <br>`-rw-r--r--    1 root     root      20402176 Oct 26 14:31 app.cramfs-milano`
 <br>`drwxr-xr-x    2 root     root            40 Mar 10 00:20 mountpoint`
 <br>`root@tnas:/tmp/uebbi#`
@@ -67,15 +65,14 @@ Create una nuova directory "myproject", spostatevi al suo interno e decomprimete
 <br>
 
 Ora la directory "myproject" contiene una <u>copia scrivibile</u> del filesystem originale che potrete modificare a vostro piacimento :+1: <br>
-Spostatevi nella directory "milano/app/reboot/" dove troverete il file "reboot.pyc" che è da sostituire con il file "reboot.py" presente in questo sito.
+Spostatevi nella directory "milano/app/reboot/" dove troverete il file "reboot.pyc" che è da sostituire con il file "reboot.py" presente in questo sito (https://github.com/andreoidb64/uebbi/archive/master.zip)<br>
+NOTA: L'estensione del file nuovo è ".py" anzichè ".pyc" in quanto il file non è compilato, cosa che richiederebbe la stessa versione di Python 2.5.1 installata a bordo di uebbi e praticamente introvabile. 
 
-<br>root@tnas:/tmp/uebbi/myproject# cd ./milano/app/reboot/
-<br>root@tnas:/tmp/uebbi/myproject/milano/app/reboot# ls -al
-<br>total 12
-<br>drwxr-xr-x    2 tnas     100             80 Mar 10 01:06 .
-<br>drwxr-xr-x   29 tnas     232            600 Mar 10 01:06 ..
-<br>-rw-r--r--    1 tnas     100            152 Jan  1  1970 __init__.pyc
-<br>-rw-r--r--    1 tnas     100           5122 Jan  1  1970 reboot.pyc
+<br>`root@tnas:/tmp/uebbi/myproject#` **cd ./milano/app/reboot/**
+<br>`root@tnas:/tmp/uebbi/myproject/milano/app/reboot#` **ls -l**
+<br>`total 12`
+<br>`-rw-r--r--    1 tnas     100            152 Jan  1  1970 __init__.pyc`
+<br>`-rw-r--r--    1 tnas     100           5122 Jan  1  1970 reboot.pyc`
 <br>
 
 <br>
