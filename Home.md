@@ -78,7 +78,7 @@ NOTA: L'estensione del file nuovo è ".py" anzichè ".pyc" in quanto il file non
 <br>`-rwxr-xr-x    1 tnas     100           3709 Mar  9 01:32 reboot.py`
 
 Dove "/ZZZZ/YYYYreboot.py" è il percorso in cui avete scaricato il file della patch.<br>
-Ora non resta che ricreare l'archivio del file "app.cramfs-milano" nel formato originale. Per farlo si usa il comando "mkfs.cramfs". Dovete ritornare alla radice del vostro progetto e dare i comandi:
+Ora dovete ricreare l'archivio del file "app.cramfs-milano" nel formato originale. Per farlo si usa il comando "mkfs.cramfs". Dovete ritornare alla radice del vostro progetto e dare i comandi:
 
 <br>`root@tnas:/tmp/uebbi/myproject/milano/app/reboot#` **cd /tmp/uebbi**
 <br>`root@tnas:/tmp/uebbi#` **umount /tmp/uebbi/app.cramfs-milano**
