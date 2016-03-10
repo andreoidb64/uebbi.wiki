@@ -82,8 +82,9 @@ Ora non resta che ricreare l'archivio del file "app.cramfs-milano" nel formato o
 
 <br>`root@tnas:/tmp/uebbi/myproject/milano/app/reboot#` **cd /tmp/uebbi**
 <br>`root@tnas:/tmp/uebbi#` **cd /tmp/uebbi**
+<br>`root@tnas:/tmp/uebbi#` **umount /tmp/uebbi/app.cramfs-milano**
 <br>`root@tnas:/tmp/uebbi#` **rm app.cramfs-milano**
 <br>`root@tnas:/tmp/uebbi#` **mkfs.cramfs mountpoint/ app.cramfs-milano**
 
-Ora non vi resta che sostituire il file "app.cramfs-milano" della scheda SD che usate per l'aggiornamento del firmware con il file che avete preparato ed rifare l'aggiornamento del firmare nel solito modo.<br>
+Ora non vi resta che sostituire il file "app.cramfs-milano" presente scheda SD che usate per l'aggiornamento del firmware con il file che avete preparato ed rifare l'aggiornamento del firmare procedendo nel solito modo.<br>
 <br> The End
