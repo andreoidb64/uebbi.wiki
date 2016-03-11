@@ -45,10 +45,9 @@ Alla fine del procedimento, e prima di confermare le modifiche con w, il comando
 <br>`/dev/sdb1 * ........... 1 ....... 916 ...  3521073 b Win95 FAT32`
 <br>`/dev/sdb2 ........... 917 ....... 932 ..... 61504 83 Linux`
 
-
 I numeri di settori, tracce, cilindri e size ovviamente variano a seconda del dispositivo che state usando (4GB nel nostro caso) mentre il numero della partizione (/dev/sdX**N**), Id e boot flag **devono** corrispondere.
 
-Ora che abbiamo creato le partizioni, dobbiamo formattarle in modo opportuno con il comando "mkfs"
+Ora che abbiamo creato le partizioni, dobbiamo formattarle in modo opportuno con il comando "mkfs".<br>
 ATTENZIONE: Anche questo comando cancella i dati presenti sul supporto e, <u>se sbagliate lettera rischiate di perdere i dati dell'hard disk!</u>
 
 Nel nostro caso, per la partizione 1 il comando è:
