@@ -37,13 +37,15 @@ I comandi principali sono:
 - **w** scrive le modifiche e chiude il programma
 
 Alla fine del procedimento, e prima di confermare le modifiche con w, il comando **p** dovrebbe stampare un risultato tipo:
-`Command (m for help): p`
-`Disk /dev/sdb: 4009 MB, 4009754624 bytes`
-`124 heads, 62 sectors/track, 1018 cylinders`
-`Units = cylinders of 7688 * 512 = 3936256 bytes`
-`Device....Boot......Start.........End .... Blocks Id System`
-`/dev/sdb1 * ........... 1 ....... 916 ...  3521073 b Win95 FAT32`
-`/dev/sdb2 ........... 917 ....... 932 ..... 61504 83 Linux`
+`
+Command (m for help): p
+Disk /dev/sdb: 4009 MB, 4009754624 bytes
+124 heads, 62 sectors/track, 1018 cylinders
+Units = cylinders of 7688 * 512 = 3936256 bytes
+Device....Boot......Start.........End .... Blocks Id System
+/dev/sdb1 * ........... 1 ....... 916 ...  3521073 b Win95 FAT32
+/dev/sdb2 ........... 917 ....... 932 ..... 61504 83 Linux
+`
 
 I numeri di settori, tracce, cilindri e size ovviamente variano a seconda del dispositivo che state usando (4GB nel nostro caso) mentre il numero della partizione (/dev/sdX**N**), Id e boot flag **devono** corrispondere.
 
@@ -51,10 +53,14 @@ Ora che abbiamo creato le partizioni, dobbiamo formattarle in modo opportuno con
 ATTENZIONE: Anche questo comando cancella i dati presenti sul supporto e, <u>se sbagliate lettera rischiate di perdere i dati dell'hard disk!</u>
 
 Nel nostro caso, per la partizione 1 il comando è:
-`root@box:/home/tc# **mkfs.vfat /dev/sdb1**`
+`
+root@box:/home/tc# **mkfs.vfat /dev/sdb1**
+`
 
 Mentre, per la partizione 2 il comando è:
-`root@box:/home/tc# **mkfs.ext2 /dev/sdb1**`
+`
+root@box:/home/tc# <b>mkfs.ext2 /dev/sdb1</b>
+`
 
 
 
