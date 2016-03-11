@@ -7,7 +7,7 @@ Diversamente dai sistemi di avvio tradizionali di Linux, che si basano su un boo
 
 Attualmente, in mancanza del codice sorgente del kernel, il procedimento per realizzare il boot da USB rimane un poco laborioso. L’ideale, per completare il lavoro, sarebbe di ricompilare il file kernel+initrd in un unico file Vmlinux.gz come nel firmware originale “SFR Hubster” o, meglio ancora, riuscire a realizzare un sistema di avvio tradizionale con  kernel e initrd su file.
 
-Il progetto introduce anche alcune funzionalità importanti, sia per gli sviluppatori che per gli utilizzatori, non erano presenti nella versione originale, tra cui:
+Il progetto introduce anche alcune funzionalità importanti, sia per gli sviluppatori che per gli utilizzatori, che non erano presenti nella versione originale, tra cui:
 
 - Debug log del sistema che esegue l'aggiornamento (dmesg, mount, partitions, ps ...)
 - Controllo checksum preliminare del firmware: Evita di importare file corrotti.
