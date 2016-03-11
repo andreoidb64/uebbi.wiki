@@ -42,7 +42,7 @@ Alla fine del procedimento, e prima di confermare le modifiche con w, il comando
 <br>`124 heads, 62 sectors/track, 1018 cylinders`
 <br>`Units = cylinders of 7688 * 512 = 3936256 bytes`
 <br>`Device....Boot......Start.........End .... Blocks Id System`
-<br>`/dev/sdb1 * ........... 1 ....... 916 ...  3521073 b Win95 FAT32`
+<br>`/dev/sdb1 * ........... 1 ....... 916 ... 3521073 6 FAT16`
 <br>`/dev/sdb2 ........... 917 ....... 932 ..... 61504 83 Linux`
 
 I numeri di settori, tracce, cilindri e size ovviamente variano a seconda del dispositivo che state usando (4GB nel nostro caso) mentre il numero della partizione (/dev/sdX**N**), Id e boot flag **devono** corrispondere.
@@ -56,8 +56,11 @@ Nel nostro caso, per la partizione 1 il comando è:
 Mentre, per la partizione 2 il comando è:
 <br>`root@box:/home/tc#` <b>mkfs.ext2 /dev/sdb1</b>
 
+A questo punto potete procedere in due modi:
 
+1. Se siete interessati a conoscere tutti i dettagli di come funziona il boot da USB per Uebbi, leggetevi il resto della guida e, eventualmente, provate anche voi ad eseguire tutti i passaggi.
+
+2. Se invece non ve ne importa nulla di come funziona ma volete lo stesso fare l'aggiornamento del firmare da USB, allora dovete solamente scaricare il file [USBFirmwareUpdate.zip](https://github.com/andreoidb64/uebbi/blob/06a917783bac0a4092e4051e67c37d4d07fda1a9/USBFirmwareUpdate.zip?raw=true) da https://github.com/andreoidb64/uebbi/ e seguire le istruzioni presenti nel file SETUP.txt contenuto all'interno dello zip.
 
 
 ... continua
-
