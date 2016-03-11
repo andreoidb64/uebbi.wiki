@@ -21,10 +21,43 @@ Il processo che esegue l'aggiornamento (update.sh) è stato completamente riscri
 Per prima cosa, bisogna creare due partizioni su una chiavetta USB. Per farlo, bisogna necessariamente utilizzare un sistema linux, dal momento che Windows non gestisce questo tipo di partizionamento.
 La prima partizione dev'essere una normale partizione DOS, mentre una seconda partizione linux (id=83) va preparata per ospitare il filesystem ext2 del sistema operativo di avvio che occupa circa 50MB.
 
-Il comando linux da usare per creare le partizioni è "fdisk /dev/sd*X*" dove, al posto della *X* dovete mettere la lettera con cui è stata riconosciuta la chiavetta. Credo sia superfluo dire che il comando cancellerà i dati presenti sul supporto e che se sbagliate lettera rischiate di fumarvi i dati dell'hard disk!
+Il comando linux da usare per creare le partizioni è "fdisk /dev/sd**X**" dove, al posto della **X** dovete mettere la lettera con cui è stata riconosciuta la chiavetta.
+ATTENZIONE: Il comando cancellerà i dati presenti sul supporto e, <u>se sbagliate lettera rischiate di perdere i dati dell'hard disk!</u>
 
-... Continua
+Non sto a spiegare per filo e per segno come funziona il comando "fdisk". Per i meno esperti, mi limito a dire che, una volta avviato, propone una scelta dei comandi con cui procedere al partizionamento del dispositivo di storage.
+
+I comandi principali sono:
+- **m** per l'help
+- **p** visualizza lo stato delle partizioni impostate
+- **d** cancella una partizione
+- **n** crea una partizione
+- **t** modifica il tipo della partizione (id)
+- **a** imposta la partizione attiva (bootable)
+- **q** abbandona senza modificare
+- **w** scrive le modifiche e chiude il programma
+
+Alla fine del procedimento, e prima di confermare le modifiche con w, il comando **p** dovrebbe stampare un risultato tipo:
+`Command (m for help): p`
+`Disk /dev/sdb: 4009 MB, 4009754624 bytes`
+`124 heads, 62 sectors/track, 1018 cylinders`
+`Units = cylinders of 7688 * 512 = 3936256 bytes`
+`Device....Boot......Start.........End .... Blocks Id System`
+`/dev/sdb1 * ........... 1 ....... 916 ...  3521073 b Win95 FAT32`
+`/dev/sdb2 ........... 917 ....... 932 ..... 61504 83 Linux`
+
+I numeri di settori, tracce, cilindri e size ovviamente variano a seconda del dispositivo che state usando (4GB nel nostro caso) mentre il numero della partizione (/dev/sdX**N**), Id e boot flag **devono** corrispondere.
+
+Ora che abbiamo creato le partizioni, dobbiamo formattarle in modo opportuno con il comando "mkfs"
+ATTENZIONE: Anche questo comando cancella i dati presenti sul supporto e, <u>se sbagliate lettera rischiate di perdere i dati dell'hard disk!</u>
+
+Nel nostro caso, per la partizione 1 il comando è:
+`root@box:/home/tc# **mkfs.vfat /dev/sdb1**`
+
+Mentre, per la partizione 2 il comando è:
+`root@box:/home/tc# **mkfs.ext2 /dev/sdb1**`
 
 
+
+... continua
 
 
