@@ -159,7 +159,7 @@ Montiamo la partizione ext2 della chiavetta e scompattiamo l'archivio che abbiam
 Ora ci serve un kernel modificato per fare il boot da USB ...<br>
 Questa cosa è descritta molto bene nell'articolo http://www.mikrocontroller.net/articles/Webby (peccato sia un pò difficile da leggere se non sapete il tedesco). Fondamentalmente bisogna scaricare il kernel da qui: http://www.mikrocontroller.net/attachment/135815/vmlinux_usbroot.gz scompattare il file e modificare in modo opportuno le opzioni di boot editando il file con un editor esadecimale (puoi usare Notepad++) alla riga 20736, **avendo cura di non modificare la lunghezza della riga**.
 
-Questi sono i parametri di boot che ho usato: `root=/dev/sda2    rootfstype=ext2 noinitrd rev=1.0.0 rootdelay=10`
+Questi sono i parametri di boot che ho usato:<br>`root=/dev/sda2    rootfstype=ext2 noinitrd rev=1.0.0 rootdelay=10`
 
 Una volta modificato il file dev'essere ricompattato, sempre in formato GZ, rinominato come "vmlinux.gz" e messo nella root della partizione 1 (VFAT).
 
