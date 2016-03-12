@@ -9,6 +9,7 @@ Attualmente, in mancanza del codice sorgente del kernel, il procedimento per rea
 
 Il progetto introduce anche alcune funzionalità importanti, sia per gli sviluppatori che per gli utilizzatori, che non erano presenti nella versione originale, tra cui:
 
+- Aggiornamento con un solo passaggio anzichè due ("depannage" e "Firmware2.1").
 - Debug log del sistema che esegue l'aggiornamento (dmesg, mount, partitions, ps ...)
 - Controllo checksum preliminare del firmware: Evita di importare file corrotti.
 - Modalità DRYRUN: Simula il processo di aggiornamento senza modificare nulla.
@@ -61,6 +62,107 @@ A questo punto potete procedere in due modi:
 1. Se siete interessati a conoscere tutti i dettagli di come funziona il boot da USB per Uebbi, leggetevi il resto della guida e, eventualmente, provate anche voi ad eseguire tutti i passaggi.
 
 2. Se invece non ve ne importa nulla di come funziona ma volete lo stesso fare l'aggiornamento del firmare da USB, allora dovete solamente scaricare il file USBFirmwareUpdate.zip (diviso in due parti [USBFirmwareUpdate.zip.001](https://raw.githubusercontent.com/andreoidb64/uebbi/master/USBFirmwareUpdate.zip.001) e [USBFirmwareUpdate.zip.002](https://raw.githubusercontent.com/andreoidb64/uebbi/master/USBFirmwareUpdate.zip.002)) da https://github.com/andreoidb64/uebbi/ e seguire le istruzioni presenti nel file SETUP.txt contenuto all'interno dello zip.
+NOTA: Il setup contiene anche la "Patch per reboot.py" descritta nel wiki.
 
+Cominciamo ora ad analizzare il file Vmlinux.gz presente nel firmware “SFR Hubster” depannage.zip.
+Come si intuisce dall'estensione GZ, si tratta di un file compresso che contiene il file vmlinux.strip in formato ELF 32bit compilato staticamente per processori MIPS. Basta eseguire una semplice interrogazione con il comando "file" per ricavare queste informazioni.
+
+`tc@box:/mnt/HostDisk/uebbi/ReverseEng$ ls -l`
+`total 13444`
+`-rwxr-xr-x    1 root     root      13758576 Jul 16  2008 vmlinux.strip`
+`tc@box:/mnt/HostDisk/uebbi/ReverseEng$ file vmlinux.strip `
+`vmlinux.strip: ELF 32-bit LSB executable, MIPS, MIPS32 version 1 (SYSV), statically linked, stripped`
+
+Per un'analisi più approfondita di cosa contiene il file, dobbiamo usare strumenti un po' più raffinati che non si trovano già installati nelle normali distribuzioni linux. Ad esempio, possiamo usare "binwalk", un toolkit specializzato per questo tipo di analisi.
+
+<br>`tc@box:/mnt/HostDisk/uebbi/ReverseEng$ binwalk vmlinux.strip `
+<br>
+<br>`DECIMAL       HEXADECIMAL     DESCRIPTION`
+<br>`--------------------------------------------------------------------------------`
+<br>`0             0x0             ELF, 32-bit LSB executable, MIPS, version 1 (SYSV)`
+<br>`1088404       0x109B94        LZMA compressed data, properties: 0xC0, dictionary size: 16777216 bytes, uncompressed size: 529437 bytes`
+<br>`3420216       0x343038        Linux kernel version "2.6.24 (root@Firm-Ser) (gcc version 3.4.4) #1388 Wed Jul 16 17:57:34 KST 2008"`
+<br>`3429796       0x3455A4        gzip compressed data, maximum compression, from Unix, last modified: 2008-07-16 07:29:48`
+<br>`3618336       0x373620        CRC32 polynomial table, little endian`
+<br>`3981163       0x3CBF6B        Unix path: /S70/S75/505V/F505/F707/F717/P8`
+<br>`4035114       0x3D922A        Copyright string: "Copyright (C) 2004-2005 Intel Corporation <jketreno@linux.intel.com>"`
+<br>`4259840       0x410000        gzip compressed data, maximum compression, has original file name: "tmp_ram.img", from Unix`
+<br>`13742080      0xD1B000        gzip compressed data, maximum compression, from Unix, last modified: 2008-07-16 02:08:03`
+
+Binwalk, con le opportune opzioni, è in grado anche di "spezzettare" un file binario identificando pattern specifici dei file che sono stati inclusi nella compilazione. Alcuni dei file che si ottengono da questo processo non sono utilizzabili, ma altri possono invece essere molto utili.
+Nel nostro caso troviamo:
+
+<br>`root@box:/mnt/HostDisk/uebbi/ReverseEng/_vmlinux.strip.extracted# ls -l`
+<br>`total 76817`
+<br>`-rwxr-xr-x    1 root     root      13758576 Feb 24 23:40 0.elf`
+<br>`-rwxr-xr-x    1 root     root      12670172 Feb 24 23:40 109B94.7z`
+<br>`-rwxr-xr-x    1 root     root         27928 Jul 16  2008 3455A4`
+<br>`-rwxr-xr-x    1 root     root           512 Jul 16  2008 D1B000`
+<br>`-rwxr-xr-x    1 root     root      33554432 Feb 25 01:00 tmp_ram.img`
+<br>
+<br>`root@box:/mnt/HostDisk/uebbi/ReverseEng/_vmlinux.strip.extracted# file *`
+<br>`0.elf: ......... ELF 32-bit LSB executable, MIPS, MIPS32 version 1 (SYSV), statically linked, stripped`
+<br>`109B94.7z: ..... data`
+<br>`3455A4: ........ Linux make config build file (old)`
+<br>`D1B000: ........ ASCII cpio archive (SVR4 with no CRC)`
+<br>`tmp_ram.img: ... Linux rev 1.0 ext2 filesystem data, UUID=4d932c48-f5a4-4476-aef4-f04bbf389cb4`
+
+Di questi file, gli unici che possiamo utilizzare sono "3455A4" che è il file "make.config" con i parametri di configurazione con cui è stato compilato il kernel e "tmp_ram.img" che rappresenta il filesystem in formato ext2 del sistema operativo di maintenance con cui viene eseguito l'aggiornamento.
+
+Per quanto riguarda "make.config", non disponendo dei sorgenti del kernel, possiamo solamente dare uno sguardo alle opzioni che sono state scelte per la compilazione. Interessante ma, in termini pratici, non ci facciamo poi molto.
+
+Il file "tmp_ram.img" invece può essere montato come filesystem, analizzato e infine modificato per ottenere nuove funzionalità.
+
+<br>`root@box:/mnt/HostDisk/uebbi/ReverseEng/_vmlinux.strip.extracted# mkdir tmp_ram`
+<br>`root@box:/mnt/HostDisk/uebbi/ReverseEng/_vmlinux.strip.extracted# mount -o loop -t ext2 tmp_ram.img tmp_ram`
+
+Una volta montato, possiamo identificare lo script che esegue l'aggiornamento del firmware e modificarlo o sostistuirlo con quello che vogliamo. Nel caso in analisi, il file è "./etc/rc5.d/S99last" che ho modificato per montare il device /dev/sda1 e passare l'esecuzione dell'aggiornamento al file "/mnt/sda1/flash/update.sh", nella partizione VFAT della chiavetta USB.
+
+`#!/bin/sh`<br>
+`mkdir /dev/fb`<br>
+`ln -s /dev/fb0 /dev/fb/0`<br>
+`## Mount SD memory`<br>
+`#mount /media/mmc1`<br>
+`## Mount USB memory`<br>
+`mount /dev/sda1 /mnt/sda1`<br>
+`# Remount root filesystem readonly`<br>
+`sync`<br>
+`mount -o remount,ro /dev/sda2`<br>
+`## NAND Update`<br>
+`#cd /media/mmc1`<br>
+`cd /mnt/sda1/flash`<br>
+`if [ "$?" != "0" ]`<br>
+`then`<br>
+	`/usr/sbin/putfb "Directory not found:" "/mnt/sda1/flash"`<br>
+	`sleep 2`<br>
+	`/usr/sbin/putfb "reboot ... " "        "`<br>
+	`sleep 1`<br>
+	`reboot -f`<br>
+`fi`<br>
+`#cp -f /usr/sbin/update_bg .`<br>
+`#cp -f /usr/sbin/putfb .`<br>
+`for DUMMY in dmesg "cat /proc/cmdline" "cat /proc/partitions" mount "cat /etc/fstab" ps ifconfig "netstat -an" `<br>
+`do`<br>
+  `echo ":::::::::::: $DUMMY ::::::::::::"`<br>
+  `$DUMMY`<br>
+`done > debug.info`<br>
+`./update.sh &`<br>
+`exit`<br>
+
+Ora dobbiamo salvare le modifiche fatte per poi copiarle nella partizione ext2 della chiavetta USB.
+<br>`root@box:/mnt/HostDisk/uebbi/ReverseEng/_vmlinux.strip.extracted# cd tmp_ram`
+<br>`root@box:/mnt/HostDisk/uebbi/ReverseEng/_vmlinux.strip.extracted/tmp_ram# tar -czf ../sdX2.tgz ./`
+
+Montiamo la partizione ext2 della chiavetta e scompattiamo l'archivio che abbiamo creato "sdX2.tgz".
+(per brevità non sto a descrivere questa operazione, eventualmente consultate la sezione 2 del file SETUP.txt)
+
+Ora ci serve un kernel modificato per fare il boot da USB ...<br>
+Questa cosa è descritta molto bene nell'articolo http://www.mikrocontroller.net/articles/Webby (peccato sia un pò difficile da leggere se non sapete il tedesco). Fondamentalmente bisogna scaricare il kernel da qui: http://www.mikrocontroller.net/attachment/135815/vmlinux_usbroot.gz scompattare il file e modificare in modo opportuno le opzioni di boot editando il file con un editor esadecimale (puoi usare Notepad++) alla riga 20736, **avendo cura di non modificare la lunghezza della riga**.
+
+Questi sono i parametri di boot che ho usato: `root=/dev/sda2    rootfstype=ext2 noinitrd rev=1.0.0 rootdelay=10`
+
+Una volta modificato il file dev'essere ricompattato, sempre in formato GZ, rinominato come "vmlinux.gz" e messo nella root della partizione 1 (VFAT).
+
+Ora avete un sistema bootable e non resta che sistemare gli altri file "*-milano" come descritto nel file "SETUP.txt".
 
 ... continua
