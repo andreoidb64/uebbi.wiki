@@ -67,11 +67,11 @@ NOTA: Il setup contiene anche la "Patch per reboot.py" descritta nel wiki.
 Cominciamo ora ad analizzare il file Vmlinux.gz presente nel firmware “SFR Hubster” depannage.zip.
 Come si intuisce dall'estensione GZ, si tratta di un file compresso che contiene il file vmlinux.strip in formato ELF 32bit compilato staticamente per processori MIPS. Basta eseguire una semplice interrogazione con il comando "file" per ricavare queste informazioni.
 
-`tc@box:/mnt/HostDisk/uebbi/ReverseEng$ ls -l`
-`total 13444`
-`-rwxr-xr-x    1 root     root      13758576 Jul 16  2008 vmlinux.strip`
-`tc@box:/mnt/HostDisk/uebbi/ReverseEng$ file vmlinux.strip `
-`vmlinux.strip: ELF 32-bit LSB executable, MIPS, MIPS32 version 1 (SYSV), statically linked, stripped`
+<br>`tc@box:/mnt/HostDisk/uebbi/ReverseEng$ ls -l`
+<br>`total 13444`
+<br>`-rwxr-xr-x    1 root     root      13758576 Jul 16  2008 vmlinux.strip`
+<br>`tc@box:/mnt/HostDisk/uebbi/ReverseEng$ file vmlinux.strip `
+<br>`vmlinux.strip: ELF 32-bit LSB executable, MIPS, MIPS32 version 1 (SYSV), statically linked, stripped`
 
 Per un'analisi più approfondita di cosa contiene il file, dobbiamo usare strumenti un po' più raffinati che non si trovano già installati nelle normali distribuzioni linux. Ad esempio, possiamo usare "binwalk", un toolkit specializzato per questo tipo di analisi.
 
@@ -149,7 +149,7 @@ Una volta montato, possiamo identificare lo script che esegue l'aggiornamento de
 `./update.sh &`<br>
 `exit`<br>
 
-Ora dobbiamo salvare le modifiche fatte per poi copiarle nella partizione ext2 della chiavetta USB.
+Salviamo le modifiche fatte per poi copiarle nella partizione ext2 della chiavetta USB.
 <br>`root@box:/mnt/HostDisk/uebbi/ReverseEng/_vmlinux.strip.extracted# cd tmp_ram`
 <br>`root@box:/mnt/HostDisk/uebbi/ReverseEng/_vmlinux.strip.extracted/tmp_ram# tar -czf ../sdX2.tgz ./`
 
