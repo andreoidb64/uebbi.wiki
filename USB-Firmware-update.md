@@ -60,7 +60,7 @@ A questo punto potete procedere in due modi:
 
 1. Se siete interessati a conoscere tutti i dettagli di come funziona il boot da USB per Uebbi, leggetevi il resto della guida e, eventualmente, provate anche voi ad eseguire tutti i passaggi.
 
-2. Se invece non ve ne importa nulla di come funziona ma volete lo stesso fare l'aggiornamento del firmare da USB, allora dovete solamente scaricare il file [USBFirmwareUpdate.zip](https://github.com/andreoidb64/uebbi/blob/06a917783bac0a4092e4051e67c37d4d07fda1a9/USBFirmwareUpdate.zip?raw=true) da https://github.com/andreoidb64/uebbi/ e seguire le istruzioni presenti nel file SETUP.txt contenuto all'interno dello zip.
+2. Se invece non ve ne importa nulla di come funziona ma volete lo stesso fare l'aggiornamento del firmare da USB, allora dovete solamente scaricare il file USBFirmwareUpdate.zip (diviso in due parti [USBFirmwareUpdate.zip.001](https://raw.githubusercontent.com/andreoidb64/uebbi/master/USBFirmwareUpdate.zip.001) e [USBFirmwareUpdate.zip.002](https://raw.githubusercontent.com/andreoidb64/uebbi/master/USBFirmwareUpdate.zip.002)) da https://github.com/andreoidb64/uebbi/ e seguire le istruzioni presenti nel file SETUP.txt contenuto all'interno dello zip.
 
 
 ... continua
