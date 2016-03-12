@@ -54,7 +54,7 @@ Nel nostro caso, per la partizione 1 il comando è:
 <br>`root@box:/home/tc#` **mkfs.vfat /dev/sdb1**
 
 Mentre, per la partizione 2 il comando è:
-<br>`root@box:/home/tc#` <b>mkfs.ext2 /dev/sdb1</b>
+<br>`root@box:/home/tc#` **mkfs.ext2 /dev/sdb2**
 
 A questo punto potete procedere in due modi:
 
