@@ -17,8 +17,25 @@ Il progetto introduce anche alcune funzionalità importanti, sia per gli svilupp
 
 Il processo che esegue l'aggiornamento (update.sh) è stato completamente riscritto ed è ora molto più semplice da modificare e da mantenere.
 
-## Preparazione del supporto USB
+## Preparazione del supporto USB (per utenti Windows) *
 
+`*`<i>Ringrazio **Paul Ymer** e **Frakbe** di www.uebproject.org che mi hanno aiutato a scrivere questa sezione.</i><br><br>
+Premesso che Windows non dispone di tutti i tool necessari per la creazione di un dispositivo di boot per Webby, ho messo a disposizione degli utenti di questo sistema operativo un file raw che potete scaricare qui --> [USBFirmwareUpdateSkeleton.dd.gz](https://raw.githubusercontent.com/andreoidb64/uebbi/master/USBFirmwareUpdateSkeleton.dd.gz) con cui potete clonare una chiavetta USB bootable già fatta.<br>
+Una volta scompattato il file .dd con 7zip o Winrar, potete clonare la vostra chiavetta USB utilizzando un programma che si chiama "HDD Raw Copy Tool" da http://hddguru.com/software/HDD-Raw-Copy-Tool/ disponibile sia con installer sia in versione portable.<br><br>
+1. Inserite la chiavetta USB da utilizzare per il firmware update (**attenzione si perdono tutti i dati memorizzati**, fate un backup se ve ne sono).<br>
+2. Avviate il programma HDD Raw Copy Tool e selezionate il file sorgente (source) e cioè USBFirmwareUpdateSkeleton.dd (ultima opzione del menu) attivando l’opzione tutti i file `*.*` (menu a tendina sotto salva come:)<br>
+3. Procedete con “continue” e selezionate il dispositivo di destinazione (target) e cioè la chiavetta USB (attenzione a non selezionare un disco fisso o un altro dispositivo perchè procedendo viene ‘distrutto’ tutto il contenuto).<br>
+4. Avviate con start la copia del file .dd sulla chiavetta. Al termine uscite dal programma.<br>
+5. Scaricate il file USBFirmwareUpdate.zip (diviso in due parti [USBFirmwareUpdate.zip.001](https://raw.githubusercontent.com/andreoidb64/uebbi/master/USBFirmwareUpdate.zip.001) e [USBFirmwareUpdate.zip.002](https://raw.githubusercontent.com/andreoidb64/uebbi/master/USBFirmwareUpdate.zip.002)).<br>
+NOTA: Se il vostro programma di unzip non gestisce file compressi multivolume, potete unirli da riga di comando con un semplice:<br>
+`copy USBFirmwareUpdate.zip.001 /B + USBFirmwareUpdate.zip.002 /B USBFirmwareUpdate.zip`<br>
+Oppure:<br>
+`type USBFirmwareUpdate.zip.001 USBFirmwareUpdate.zip.002 > USBFirmwareUpdate.zip`<br>
+6. Aprite ora il file USBFirmwareUpdate.zip ed estraete tutti i file il cui nome termina con "*-milano" nella cartella “flash” della chiavetta USB.<br>
+7. Rimuovete la chiavetta USB (safe removal) ed inseritela nel Webby.<br>
+8. Per attivare il processo di aggiornamento occorre premere contemporaneamente il primo e il quarto pulsante all’avvio finché non compare la barra di caricamento nella parte bassa dello schermo.<br>
+
+## Preparazione del supporto USB (per utenti Linux)
 Per prima cosa, bisogna creare due partizioni su una chiavetta USB. Per farlo, bisogna necessariamente utilizzare un sistema linux, dal momento che Windows non gestisce questo tipo di partizionamento.
 La prima partizione dev'essere una normale partizione DOS, mentre una seconda partizione linux (id=83) va preparata per ospitare il filesystem ext2 del sistema operativo di avvio che occupa circa 50MB.
 
@@ -37,7 +54,7 @@ I comandi principali sono:
 - **q** abbandona senza modificare
 - **w** scrive le modifiche e chiude il programma
 
-Alla fine del procedimento, e prima di confermare le modifiche con w, il comando **p** dovrebbe stampare un risultato tipo:
+Alla fine del procedimento, e prima di confermare le modifiche con **w**, il comando **p** dovrebbe stampare un risultato tipo:
 <br>`Command (m for help): p`
 <br>`Disk /dev/sdb: 4009 MB, 4009754624 bytes`
 <br>`124 heads, 62 sectors/track, 1018 cylinders`
@@ -67,15 +84,15 @@ NOTA: Il setup contiene anche la "Patch per reboot.py" descritta nel wiki.
 Cominciamo ora ad analizzare il file Vmlinux.gz presente nel firmware “SFR Hubster” depannage.zip.
 Come si intuisce dall'estensione GZ, si tratta di un file compresso che contiene il file vmlinux.strip in formato ELF 32bit compilato staticamente per processori MIPS. Basta eseguire una semplice interrogazione con il comando "file" per ricavare queste informazioni.
 
-<br>`tc@box:/mnt/HostDisk/uebbi/ReverseEng$ ls -l`
+<br>`tc@box:/mnt/HostDisk/uebbi/ReverseEng$` **ls -l**
 <br>`total 13444`
 <br>`-rwxr-xr-x    1 root     root      13758576 Jul 16  2008 vmlinux.strip`
-<br>`tc@box:/mnt/HostDisk/uebbi/ReverseEng$ file vmlinux.strip `
+<br>`tc@box:/mnt/HostDisk/uebbi/ReverseEng$` **file vmlinux.strip**
 <br>`vmlinux.strip: ELF 32-bit LSB executable, MIPS, MIPS32 version 1 (SYSV), statically linked, stripped`
 
 Per un'analisi più approfondita di cosa contiene il file, dobbiamo usare strumenti un po' più raffinati che non si trovano già installati nelle normali distribuzioni linux. Ad esempio, possiamo usare "binwalk", un toolkit specializzato per questo tipo di analisi.
 
-<br>`tc@box:/mnt/HostDisk/uebbi/ReverseEng$ binwalk vmlinux.strip `
+<br>`tc@box:/mnt/HostDisk/uebbi/ReverseEng$` **binwalk vmlinux.strip**
 <br>
 <br>`DECIMAL       HEXADECIMAL     DESCRIPTION`
 <br>`--------------------------------------------------------------------------------`
@@ -165,4 +182,4 @@ Una volta modificato il file dev'essere ricompattato, sempre in formato GZ, rino
 
 Ora avete un sistema bootable e non resta che sistemare gli altri file "*-milano" come descritto nel file "SETUP.txt".
 
-... continua
+Rimuovete la chiavetta USB (safe removal) ed inseritela nel Webby. Per attivare il processo di aggiornamento occorre premere contemporaneamente il primo e il quarto pulsante all’avvio finché non compare la barra di caricamento nella parte bassa dello schermo.
