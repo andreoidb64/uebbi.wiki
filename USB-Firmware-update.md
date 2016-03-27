@@ -170,8 +170,8 @@ Una volta montato, possiamo identificare lo script che esegue l'aggiornamento de
 `exit`<br>
 
 Salviamo le modifiche fatte per poi copiarle nella partizione ext2 della chiavetta USB.
-<br>`root@box:/mnt/HostDisk/uebbi/ReverseEng/_vmlinux.strip.extracted# `**cd tmp_ram**
-<br>`root@box:/mnt/HostDisk/uebbi/ReverseEng/_vmlinux.strip.extracted/tmp_ram# `**tar -czf ../sdX2.tgz ./**
+<br>`root@box:/mnt/.../uebbi/ReverseEng/_vmlinux.strip.extracted# `**cd tmp_ram**
+<br>`root@box:/mnt/.../uebbi/ReverseEng/_vmlinux.strip.extracted/tmp_ram# `**tar -czf ../sdX2.tgz ./**
 
 Montiamo la partizione ext2 della chiavetta e scompattiamo l'archivio che abbiamo creato "sdX2.tgz".
 (per brevità non sto a descrivere questa operazione, eventualmente consultate la sezione 2 del file SETUP.txt)
