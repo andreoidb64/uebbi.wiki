@@ -4,4 +4,4 @@
 
 ## 3 - [CGI Web server](https://github.com/andreoidb64/uebbi/wiki/CGI-Web-server)
 
-## 4 - [Debug e compilazione: consigli per non impazzire!](https://github.com/andreoidb64/uebbi/wiki/DebugAndCompile)
+## 4 - [Debug e compilazione ...per non impazzire!](https://github.com/andreoidb64/uebbi/wiki/DebugAndCompile)
