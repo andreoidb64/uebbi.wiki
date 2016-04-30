@@ -3,7 +3,7 @@
 
 Se stai leggendo questo articolo e, per caso, hai già provato a sviluppare qualche applicazione per Uebbi/Webby, allora puoi comprendere perché ho messo la parola "impazzire" nel titolo!
 
-Sia chiaro, il procedimento di programmazione con Uebbi, non è più complesso che con altri dispositivi ed è anche ben documentato - vedi a questo proposito l'ottima guida sul sito di Franco Bersani [Uebbi – Indicazioni su come sviluppare il firmware](http://frakbe.altervista.org/?p=408) - ma, a meno che non siate dei geni della programmazione e siate in grado di scrivere un programma al primo colpo senza errori che fa esattamente tutto quello che vi aspettavate, allora (anche solo per cambiare una virgola) dovrete ripetere un numero innumerevole di volte tutto il processo di:
+Sia chiaro, il procedimento di programmazione con Uebbi, non è più complesso che con altri dispositivi ed è anche ben documentato - vedi a questo proposito l'ottima guida sul sito di Franco Bersani [Uebbi – Indicazioni su come sviluppare il firmware](http://frakbe.altervista.org/?p=408) - ma, a meno che non siate dei geni della programmazione e siate in grado di scrivere un programma al primo colpo senza errori che funziona esattamente come vi aspettavate, allora (anche solo per cambiare una virgola) dovrete ripetere un numero innumerevole di volte tutto il processo di:
 
 * Conversione del filesystem in un archivio in formato cramfs o yaffs2 (a seconda dei casi).
 * Trasferimento del file su supporto SD o USB
@@ -78,10 +78,10 @@ Il programma arresta tutte le istanze attive di python e della GUI per riavviarl
 **E' IMPORTANTE SAPERE CHE:**
 <br>Quando Uebbi si avvia, l'interfaccia di rete viene arrestata e riavviata. Di conseguenza, anche la nostra sessione telnet si chiude.
 Per questo motivo lo script di avvio "./run.sh" non può essere avviato banalmente da telnet, altrimenti Uebbi andrebbe in crash per l'interruzione del processo padre.
-Occorre adottare alcuni accorgimenti particolari per evitare che vada in crash (vedi l'avvio in modalità nohup e background "&").
-Per lo stesso motivo, anche i log di esecuzione (std-out e std-err) vengono redirezionati su un file di appoggio (/root/user_data/log/WebbyDebugMode.log) per evitare di perdere queste informazioni per la mancanza di connessione.
-Ancora, per evitare di perdere informazioni di log dovuti a crash del sistema, viene eseguito il comando "sync" ogni 2 secondi.
-Se non si è troppo sfortunati, anche in caso di crash, al riavvio successivo possiamo andare a vedere nel file di log gli eventi registrati prima del crash.
+<br>Occorre adottare alcuni accorgimenti particolari per evitare che vada in crash (vedi l'avvio in modalità nohup e background "&").
+<br>Per lo stesso motivo, anche i log di esecuzione (std-out e std-err) vengono redirezionati su un file di appoggio (/root/user_data/log/WebbyDebugMode.log) per evitare di perdere queste informazioni per la mancanza di connessione.
+<br>Ancora, sempre per evitare di perdere informazioni di log dovuti a crash del sistema, viene eseguito il comando "sync" ogni 2 secondi.
+Se non si è troppo sfortunati, anche in caso di crash, al riavvio successivo potremo andare a vedere nel file di log gli eventi registrati prima del crash.
 
 ## Compilazione dei sorgenti
 
