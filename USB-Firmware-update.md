@@ -3,7 +3,7 @@
 Questo progetto nasce per superare i noti problemi di compatibilità di lettura dei supporti SD usati per fare l'aggiornamento del firmware di Uebbi (Webby).
 
 Il sistema di avvio originale è il file Vmlinux.gz presente nel firmware “SFR Hubster” depannage.zip.
-Diversamente dai sistemi di avvio tradizionali di Linux, che si basano su un bootloder con parametri di avvio configurabili che indicano, tra l'altro, il nome file del kernel e quello del filesystem root iniziale (initrd), nel nostro caso il bootloader non è configurabile e il file Vmlinux.gz contiene sia il kernel che il filesystem initrd.
+Diversamente dai sistemi di avvio tradizionali di Linux, che si basano su un bootloader con parametri di avvio configurabili che indicano, tra l'altro, il nome file del kernel e quello del filesystem root iniziale (initrd), nel nostro caso il bootloader non è configurabile e il file Vmlinux.gz contiene sia il kernel che il filesystem initrd.
 
 Attualmente, in mancanza del codice sorgente del kernel, il procedimento per realizzare il boot da USB rimane un poco laborioso. L’ideale, per completare il lavoro, sarebbe di ricompilare il file kernel+initrd in un unico file Vmlinux.gz come nel firmware originale “SFR Hubster” o, meglio ancora, riuscire a realizzare un sistema di avvio tradizionale con  kernel e initrd su file.
 
@@ -65,13 +65,14 @@ I comandi principali sono:
 - **w** scrive le modifiche e chiude il programma
 
 Alla fine del procedimento, e prima di confermare le modifiche con **w**, il comando **p** dovrebbe stampare un risultato tipo:
-<br>`Command (m for help): p`
-<br>`Disk /dev/sdb: 4009 MB, 4009754624 bytes`
-<br>`124 heads, 62 sectors/track, 1018 cylinders`
-<br>`Units = cylinders of 7688 * 512 = 3936256 bytes`
-<br>`Device....Boot......Start.........End .... Blocks Id System`
-<br>`/dev/sdb1 * ........... 1 ....... 916 ... 3521073 6 FAT16`
-<br>`/dev/sdb2 ........... 917 ....... 932 ..... 61504 83 Linux`
+<pre>Command (m for help): p
+Disk /dev/sdb: 4009 MB, 4009754624 bytes
+124 heads, 62 sectors/track, 1018 cylinders
+Units = cylinders of 7688 * 512 = 3936256 bytes
+Device    Boot      Start         End      Blocks Id System
+/dev/sdb1 *             1         916     3521073  6 FAT16
+/dev/sdb2             917         932       61504 83 Linux
+</pre>
 
 I numeri di settori, tracce, cilindri e size ovviamente variano a seconda del dispositivo che state usando (4GB nel nostro caso) mentre il numero della partizione (/dev/sdX**N**), Id e boot flag **devono** corrispondere.
 
@@ -96,78 +97,87 @@ Come si intuisce dall'estensione GZ, si tratta di un file compresso che contiene
 Per un'analisi più approfondita di cosa contiene il file, dobbiamo usare strumenti un po' più raffinati che non si trovano già installati nelle normali distribuzioni linux. Ad esempio, possiamo usare "binwalk", un toolkit specializzato per questo tipo di analisi.
 
 <br>`tc@box:/mnt/HostDisk/uebbi/ReverseEng$` **binwalk vmlinux.strip**
-<br>
-<br>`DECIMAL       HEXADECIMAL     DESCRIPTION`
-<br>`--------------------------------------------------------------------------------`
-<br>`0             0x0             ELF, 32-bit LSB executable, MIPS, version 1 (SYSV)`
-<br>`1088404       0x109B94        LZMA compressed data, properties: 0xC0, dictionary size: 16777216 bytes, uncompressed size: 529437 bytes`
-<br>`3420216       0x343038        Linux kernel version "2.6.24 (root@Firm-Ser) (gcc version 3.4.4) #1388 Wed Jul 16 17:57:34 KST 2008"`
-<br>`3429796       0x3455A4        gzip compressed data, maximum compression, from Unix, last modified: 2008-07-16 07:29:48`
-<br>`3618336       0x373620        CRC32 polynomial table, little endian`
-<br>`3981163       0x3CBF6B        Unix path: /S70/S75/505V/F505/F707/F717/P8`
-<br>`4035114       0x3D922A        Copyright string: "Copyright (C) 2004-2005 Intel Corporation <jketreno@linux.intel.com>"`
-<br>`4259840       0x410000        gzip compressed data, maximum compression, has original file name: "tmp_ram.img", from Unix`
-<br>`13742080      0xD1B000        gzip compressed data, maximum compression, from Unix, last modified: 2008-07-16 02:08:03`
+<pre>DECIMAL       HEXADECIMAL     DESCRIPTION
+--------------------------------------------------------------------------------
+0             0x0             ELF, 32-bit LSB executable, MIPS, version 1 (SYSV)
+1088404       0x109B94        LZMA compressed data, properties: 0xC0, dictionary size: 16777216 bytes, uncompressed size: 529437 bytes
+3420216       0x343038        Linux kernel version "2.6.24 (root@Firm-Ser) (gcc version 3.4.4) #1388 Wed Jul 16 17:57:34 KST 2008"
+3429796       0x3455A4        gzip compressed data, maximum compression, from Unix, last modified: 2008-07-16 07:29:48
+3618336       0x373620        CRC32 polynomial table, little endian
+3981163       0x3CBF6B        Unix path: /S70/S75/505V/F505/F707/F717/P8
+4035114       0x3D922A        Copyright string: "Copyright (C) 2004-2005 Intel Corporation <jketreno@linux.intel.com>"
+4259840       0x410000        gzip compressed data, maximum compression, has original file name: "tmp_ram.img", from Unix
+13742080      0xD1B000        gzip compressed data, maximum compression, from Unix, last modified: 2008-07-16 02:08:03
+</pre>
 
 Binwalk, con le opportune opzioni, è in grado anche di "spezzettare" un file binario identificando pattern specifici dei file che sono stati inclusi nella compilazione. Alcuni dei file che si ottengono da questo processo non sono utilizzabili, ma altri possono invece essere molto utili.
 Nel nostro caso troviamo:
 
 <br>`root@box:/mnt/HostDisk/uebbi/ReverseEng/_vmlinux.strip.extracted#` **ls -l**
-<br>`total 76817`
-<br>`-rwxr-xr-x    1 root     root      13758576 Feb 24 23:40 0.elf`
-<br>`-rwxr-xr-x    1 root     root      12670172 Feb 24 23:40 109B94.7z`
-<br>`-rwxr-xr-x    1 root     root         27928 Jul 16  2008 3455A4`
-<br>`-rwxr-xr-x    1 root     root           512 Jul 16  2008 D1B000`
-<br>`-rwxr-xr-x    1 root     root      33554432 Feb 25 01:00 tmp_ram.img`
-<br>
+<pre>total 76817
+-rwxr-xr-x    1 root     root      13758576 Feb 24 23:40 0.elf
+-rwxr-xr-x    1 root     root      12670172 Feb 24 23:40 109B94.7z
+-rwxr-xr-x    1 root     root         27928 Jul 16  2008 3455A4
+-rwxr-xr-x    1 root     root           512 Jul 16  2008 D1B000
+-rwxr-xr-x    1 root     root      33554432 Feb 25 01:00 tmp_ram.img
+</pre>
+
 <br>`root@box:/mnt/HostDisk/uebbi/ReverseEng/_vmlinux.strip.extracted#` **file** *
-<br>`0.elf: ......... ELF 32-bit LSB executable, MIPS, MIPS32 version 1 (SYSV), statically linked, stripped`
-<br>`109B94.7z: ..... data`
-<br>`3455A4: ........ Linux make config build file (old)`
-<br>`D1B000: ........ ASCII cpio archive (SVR4 with no CRC)`
-<br>`tmp_ram.img: ... Linux rev 1.0 ext2 filesystem data, UUID=4d932c48-f5a4-4476-aef4-f04bbf389cb4`
+<pre>0.elf:       ELF 32-bit LSB executable, MIPS, MIPS32 version 1 (SYSV), statically linked, stripped
+109B94.7z:   data
+3455A4:      Linux make config build file (old)
+D1B000:      ASCII cpio archive (SVR4 with no CRC)
+tmp_ram.img: Linux rev 1.0 ext2 filesystem data, UUID=4d932c48-f5a4-4476-aef4-f04bbf389cb4
+</pre>
 
 Di questi file, gli unici che possiamo utilizzare sono "3455A4" che è il file "make.config" con i parametri di configurazione con cui è stato compilato il kernel e "tmp_ram.img" che rappresenta il filesystem in formato ext2 del sistema operativo di maintenance con cui viene eseguito l'aggiornamento.
 
 Per quanto riguarda "make.config", non disponendo dei sorgenti del kernel, possiamo solamente dare uno sguardo alle opzioni che sono state scelte per la compilazione. Interessante ma, in termini pratici, non ci facciamo poi molto.
 
 Il file "tmp_ram.img" invece può essere montato come filesystem, analizzato e infine modificato per ottenere nuove funzionalità.
-
 <br>`root@box:/mnt/HostDisk/uebbi/ReverseEng/_vmlinux.strip.extracted# `**mkdir tmp_ram**
 <br>`root@box:/mnt/HostDisk/uebbi/ReverseEng/_vmlinux.strip.extracted# `**mount -o loop -t ext2 tmp_ram.img tmp_ram**
 
 Una volta montato, possiamo identificare lo script che esegue l'aggiornamento del firmware e modificarlo o sostistuirlo con quello che vogliamo. Nel caso in analisi, il file è "./etc/rc5.d/S99last" che ho modificato per montare il device /dev/sda1 e passare l'esecuzione dell'aggiornamento al file "/mnt/sda1/flash/update.sh", nella partizione VFAT della chiavetta USB.
+<pre>#!/bin/sh
 
-`#!/bin/sh`<br>
-`mkdir /dev/fb`<br>
-`ln -s /dev/fb0 /dev/fb/0`<br>
-`## Mount SD memory`<br>
-`#mount /media/mmc1`<br>
-`## Mount USB memory`<br>
-`mount /dev/sda1 /mnt/sda1`<br>
-`# Remount root filesystem readonly`<br>
-`sync`<br>
-`mount -o remount,ro /dev/sda2`<br>
-`## NAND Update`<br>
-`#cd /media/mmc1`<br>
-`cd /mnt/sda1/flash`<br>
-`if [ "$?" != "0" ]`<br>
-`then`<br>
-	`/usr/sbin/putfb "Directory not found:" "/mnt/sda1/flash"`<br>
-	`sleep 2`<br>
-	`/usr/sbin/putfb "reboot ... " "        "`<br>
-	`sleep 1`<br>
-	`reboot -f`<br>
-`fi`<br>
-`#cp -f /usr/sbin/update_bg .`<br>
-`#cp -f /usr/sbin/putfb .`<br>
-`for DUMMY in dmesg "cat /proc/cmdline" "cat /proc/partitions" mount "cat /etc/fstab" ps ifconfig "netstat -an" `<br>
-`do`<br>
-  `echo ":::::::::::: $DUMMY ::::::::::::"`<br>
-  `$DUMMY`<br>
-`done > debug.info`<br>
-`./update.sh &`<br>
-`exit`<br>
+mkdir /dev/fb
+ln -s /dev/fb0 /dev/fb/0
+
+## Mount SD memory
+#mount /media/mmc1
+## Mount USB memory
+mount /dev/sda1 /mnt/sda1
+
+# Remount root filesystem readonly
+sync
+mount -o remount,ro /dev/sda2
+
+## NAND Update
+#cd /media/mmc1
+cd /mnt/sda1/flash
+if [ "$?" != "0" ]
+then
+	/usr/sbin/putfb "Directory not found:" "/mnt/sda1/flash"
+	sleep 2
+	/usr/sbin/putfb "reboot ... " "        "
+	sleep 1
+	reboot -f
+fi
+
+#cp -f /usr/sbin/update_bg .
+#cp -f /usr/sbin/putfb .
+
+for DUMMY in dmesg "cat /proc/cmdline" "cat /proc/partitions" mount "cat /etc/fstab" ps ifconfig "netstat -an" 
+do
+  echo ":::::::::::: $DUMMY ::::::::::::"
+  $DUMMY
+done > debug.info
+
+./update.sh &
+
+exit
+</pre>
 
 Salviamo le modifiche fatte per poi copiarle nella partizione ext2 della chiavetta USB.
 <br>`root@box:/mnt/.../uebbi/ReverseEng/_vmlinux.strip.extracted# `**cd tmp_ram**
