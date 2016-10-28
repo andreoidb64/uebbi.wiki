@@ -35,6 +35,7 @@ Oppure:<br>
 NOTA: Il setup contiene anche la "Patch per reboot.py" descritta nel wiki.<br>
 7. Rimuovete la chiavetta USB (safe removal) ed inseritela nel Webby.<br>
 8. Per attivare il processo di aggiornamento occorre premere contemporaneamente il primo e il quarto pulsante all’avvio finché non compare la barra di caricamento nella parte bassa dello schermo.<br>
+----------------- 2016-10-28: AGGIORNAMENTO FIRMWARE 2.2 (Vedi nota in fondo alla pagina)
 
 ## Preparazione del supporto USB (per utenti Linux)
 Naturalmente anche gli utenti di Linux possono utilizzare il file raw che potete scaricare qui --> [USBFirmwareUpdateSkeleton.dd.gz](https://raw.githubusercontent.com/andreoidb64/uebbi/master/USBFirmwareUpdateSkeleton.dd.gz) con cui potete clonare una chiavetta USB bootable già fatta.<br>
@@ -42,6 +43,7 @@ Con Linux questa procedura è anche più semplice perché basta una riga di coma
 `# gzip -d -c /MyPath/USBFirmwareUpdateSkeleton.dd.gz | dd of=/dev/sdX` dove, al posto della **X** dovete mettere la lettera con cui è stata riconosciuta la chiavetta.<br>
 ATTENZIONE: Il comando cancellerà i dati presenti sul supporto e, <u>se sbagliate lettera rischiate di perdere i dati dell'hard disk!</u>
 Analogamente a quanto descritto nella sezione dedicata agli utenti di Windows, si dovranno poi aggiungere nella cartella “flash” della chiavetta USB tutti i file il cui nome termina con "*-milano" estraendoli dal file USBFirmwareUpdate.zip <br>
+----------------- 2016-10-28: AGGIORNAMENTO FIRMWARE 2.2 (Vedi nota in fondo alla pagina)
 
 A questo punto la parte pratica è completata. Se però siete interessati a conoscere tutti i dettagli di come funziona il boot da USB per Uebbi, leggetevi il resto della guida e, eventualmente, provate anche voi ad eseguire tutti i passaggi.
 <br>
@@ -196,3 +198,25 @@ Una volta modificato il file dev'essere ricompattato, sempre in formato GZ, rino
 Ora avete un sistema bootable e non resta che sistemare gli altri file "*-milano" come descritto nel file "SETUP.txt" che trovate nel file USBFirmwareUpdate.zip (diviso in due parti [USBFirmwareUpdate.zip.001](https://raw.githubusercontent.com/andreoidb64/uebbi/master/USBFirmwareUpdate.zip.001) e [USBFirmwareUpdate.zip.002](https://raw.githubusercontent.com/andreoidb64/uebbi/master/USBFirmwareUpdate.zip.002)).<br>
 
 Rimuovete la chiavetta USB (safe removal) ed inseritela nel Webby. Per attivare il processo di aggiornamento occorre premere contemporaneamente il primo e il quarto pulsante all’avvio finché non compare la barra di caricamento nella parte bassa dello schermo.
+
+========================================
+# 2016-10-28: AGGIORNAMENTO FIRMWARE 2.2
+
+Per applicare questo aggiornamento, occorre sostituire i tre file: 
+<pre>   flash/app.cramfs-milano
+   flash/data.yaffs2-milano
+   flash/root.cramfs-milano</pre>
+
+Con quelli che trovate in [20161025_ueb_fw2.2.zip](http://www.uebproject.org/fw/ueb/20161025_ueb_fw2.2.zip) , scaricabile dal sito di "U&B Project" (solo per gli utenti registrati).
+
+Una volta sostituiti i tre file, occorre anche aggiornare il file **flash/md5sum.txt** con i nuovi checksum corretti:
+<pre>03a0ba78aa2577976b43ee51896317d1  app.cramfs-milano
+83984dc6648a52b025f3a4fd296a302d  data.yaffs2-milano
+106027a1b64b658b3c3b41d8cd9fe07d  root.cramfs-milano
+c108a648e77f1ff74859f20a4cef50c3  yboot.bin-milano
+856dc9538b9fe7e2c628ea938589f6c8  zImage-milano
+c822237e5dec9a59621735107854fb2f  putfb
+f0793f6771a3d75ee09dc880275bab9b  update_bg</pre>
+
+NOTA PER GLI UTENTI WINDOWS:<br>
+Anche se ha estensione TXT, il file è terminato in formato unix (LF) e non DOS (CR+LF).<br>Di conseguenza non potete usare Notepad o Wordpad per editarlo!<br>Se avete problemi ad editarlo, potete scaricarlo da qui [md5sum.txt](https://github.com/andreoidb64/uebbi/blob/master/md5sum.txt-FW2.2)
