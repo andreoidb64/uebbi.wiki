@@ -219,4 +219,4 @@ c822237e5dec9a59621735107854fb2f  putfb
 f0793f6771a3d75ee09dc880275bab9b  update_bg</pre>
 
 NOTA PER GLI UTENTI WINDOWS:<br>
-Anche se ha estensione TXT, il file è terminato in formato unix (LF) e non DOS (CR+LF).<br>Di conseguenza non potete usare Notepad o Wordpad per editarlo!<br>Se avete problemi ad editarlo, potete scaricarlo da qui [md5sum.txt](https://github.com/andreoidb64/uebbi/blob/master/md5sum.txt-FW2.2)
+Anche se ha estensione TXT, il file è terminato in formato unix (LF) e non DOS (CR+LF).<br>Di conseguenza non potete usare Notepad o Wordpad per editarlo!<br>Se avete problemi ad editarlo, potete scaricarlo da qui [md5sum.txt](https://github.com/andreoidb64/uebbi/raw/master/md5sum.txt-FW2.2)
