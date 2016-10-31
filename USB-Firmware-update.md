@@ -207,7 +207,7 @@ Per applicare questo aggiornamento, occorre sostituire i tre file:
    flash/data.yaffs2-milano
    flash/root.cramfs-milano</pre>
 
-Con quelli che trovate in [20161025_ueb_fw2.2.zip](http://www.uebproject.org/fw/ueb/20161025_ueb_fw2.2.zip) , scaricabile dal sito di "U&B Project" (solo per gli utenti registrati).
+Con quelli che trovate in [20161025_ueb_fw2.2.zip](http://www.uebproject.org/firmware/download/) , scaricabile dal sito di "U&B Project" (solo per gli utenti registrati).
 
 Una volta sostituiti i tre file, occorre anche aggiornare il file **flash/md5sum.txt** con i nuovi checksum corretti:
 <pre>03a0ba78aa2577976b43ee51896317d1  app.cramfs-milano
