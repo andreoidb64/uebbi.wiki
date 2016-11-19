@@ -1,3 +1,20 @@
+<b>AGGIORNAMENTO 2016-11-19:</b>
+<br>La procedura descritta in "Patch per reboot.py" per accedere all'utenza amministrativa "root" di Uebbi è stata superata da una nuova, più pratica, procedura cgi-bin. Per applicarla, basta semplicemente:
+
+1. Abilitare il servizio ftp e <u>sovrascriscrivere</u> il corrispondente file cgi-bin/run presente nel dispositivo (fw=2.2) con il file che potete scaricare da questo github in [cgi-bin/run](https://raw.githubusercontent.com/andreoidb64/uebbi/master/root_www_cgi-bin_run) (ricordate di fare una copia di backup del file originale, che vi servirà in seguito).
+2. Collegarsi via web all'indirizzo http://192.168.169.170/cgi-bin/run?set_rpw=<i>BimBumBam</i><br>Ovviamente dovrete sostituire l'indirizzo IP del vostro dispostivo al posto di 192.168.169.170 e la vostra password di root al posto di <i>BimBumBam</i>.
+
+La nuova password di root sarà ora BimBumBam e basterà collegarsi con "telnet  192.168.169.170  5116" per accedere con le credenziali root/BimBumBam.
+
+<b>IMPORTANTE!!!</b>
+<br>Questa modifica comporta che chiunque abbia accesso alla rete a cui è collegato il device possa modificare la password di root dello stesso semplicemente andando nella giusta pagina web.
+<br>Ricordatevi dunque di ripristinare il file cgi-bin/run originale e di arrestare il servizio FTP una volta completata la modifica.
+<br> Se condividete il computer con altri, ripulite la cache del del vostro browser, per evitare che altri possano leggere la password che avete usato semplicemente consultando la vostra history.
+<br>Non abilitate sul vostro router port forward da internet verso il vostro Uebbi.
+<br>
+<br>Le tecniche descritte in "Patch per reboot.py", rimangono valide ed applicabili, ma hanno ora un significato principalmente divulgativo per coloro i quali fossero interessati ad aggiungere nuove funzionalità alla GUI.
+
+***
 ## Patch per reboot.py
 
 Per intenderci, è il comando che viene avviato dall’ultima icona in basso a destra del desktop di Uebbi.<br>
